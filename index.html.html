@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Feedback</title>
+  <style>
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background-color: #FFD200; /* BOC Yellow */
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background-color: #1A1A1A; /* Matte Black */
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      max-width: 440px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* New Logo Container and Sizing Styles */
+    .logo-container {
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      width: 160px; /* Adjusted size to fit the landscape logo perfectly */
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      color: #FFFFFF;
+      margin-top: 0;
+      margin-bottom: 5px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    h2 span {
+      color: #FFD200; 
+    }
+
+    .subtitle {
+      color: #A0A0A0;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    /* Input Fields Styling */
+    .input-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    label {
+      color: #FFD200;
+      font-size: 11px;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"], input[type="email"], select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background-color: #252525;
+      color: #FFFFFF;
+      font-size: 14px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, input[type="email"]:focus, select:focus {
+      border-color: #FFD200;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%23FFD200'><polygon points='0,0 10,0 5,5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+    }
+
+    .instruction-label {
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 25px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .faces-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .face {
+      font-size: 48px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .face:hover {
+      transform: scale(1.25);
+    }
+
+    .face:active {
+      transform: scale(0.95);
+    }
+
+    #thank-you-message {
+      display: none;
+      padding: 30px 0;
+    }
+
+    .thank-you-title {
+      color: #FFD200; 
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .thank-you-text {
+      color: #E0E0E0;
+      font-size: 16px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    
+    <!-- PERMANENT LOGO AT THE TOP -->
+    <div class="logo-container">
+      <img src="https://metroadd.net/wp-content/uploads/bankofceylonboc1759132172.jpg" class="brand-logo" alt="BOC Logo">
+    </div>
+    
+    <!-- SCREEN 1: THE FEEDBACK FORM -->
+    <div id="feedback-screen">
+      <h2>Your <span>Feedback</span> Matters</h2>
+      <div class="subtitle">Help us improve our service delivery daily</div>
+      
+      <!-- Field 1: Name or Phone -->
+      <div class="input-group">
+        <label for="cust-identity">Name or Phone Number</label>
+        <input type="text" id="cust-identity" placeholder="e.g. Kamal or 0771234567">
+      </div>
+
+      <!-- Field 2: Service Type Dropdown -->
+      <div class="input-group">
+        <label for="service-type">Type of Service Received</label>
+        <select id="service-type">
+          <option value="General Banking">General Banking / Counter Service</option>
+          <option value="Cash Deposit/Withdrawal">Cash Deposit / Withdrawal</option>
+          <option value="Loan Inquiry">Loans / Pawning Services</option>
+          <option value="Account Opening">New Account Opening</option>
+          <option value="Other">Other Service</option>
+        </select>
+      </div>
+
+      <!-- Field 3: Optional Email Request -->
+      <div class="input-group">
+        <label for="cust-email">Would you like to share your Email? (Optional)</label>
+        <input type="email" id="cust-email" placeholder="name@example.com">
+      </div>
+
+      <!-- Submission Target -->
+      <span class="instruction-label">Tap a face below to submit your rating:</span>
+      
+      <div class="faces-row">
+        <div class="face" onclick="handleFeedback('Very Sad')">😡</div>
+        <div class="face" onclick="handleFeedback('Sad')">🙁</div>
+        <div class="face" onclick="handleFeedback('Neutral')">😐</div>
+        <div class="face" onclick="handleFeedback('Happy')">🙂</div>
+        <div class="face" onclick="handleFeedback('Very Happy')">😍</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: SUCCESS VIEW -->
+    <div id="thank-you-message">
+      <div class="thank-you-title">✔ Thank You!</div>
+      <div class="thank-you-text">Your structured feedback has been recorded securely.</div>
+    </div>
+
+  </div>
+
+  <script>
+    function handleFeedback(rating) {
+      // Your active SheetDB link
+      const apiURL = "https://sheetdb.io/api/v1/f2gu7f39q3srk"; 
+
+      // Gather input values from the form fields
+      const identityValue = document.getElementById('cust-identity').value.trim() || "Not Provided";
+      const serviceValue = document.getElementById('service-type').value;
+      const emailValue = document.getElementById('cust-email').value.trim() || "Not Shared";
+
+      // Automatically generate precise Date and Time metrics
+      const now = new Date();
+      const cleanDate = now.toLocaleDateString(); 
+      const cleanTime = now.toLocaleTimeString(); 
+
+      // Visual screen toggle
+      document.getElementById('feedback-screen').style.display = 'none';
+      document.getElementById('thank-you-message').style.display = 'block';
+
+      // Map values directly to your sheet columns (Case-Sensitive matches)
+      const feedbackPayload = {
+        data: [
+          {
+            "Date": cleanDate,
+            "Time": cleanTime,
+            "Identity": identityValue,
+            "Service": serviceValue,
+            "Email": emailValue,
+            "Rating": rating
+          }
+        ]
+      };
+
+      // Ship data package out across network to your Google Sheet
+      fetch(apiURL, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(feedbackPayload)
+      })
+      .then(response => response.json())
+      .then(data => console.log("Database updated safely:", data))
+      .catch(error => console.error("Database connection fault:", error));
+    }
+  </script>
+
+</body>
+</html>
